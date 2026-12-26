@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "pointvoice",
+  "version": "0.2.0",
+  "name": "Point Voice",
+  "description": "Voice chat for Point servers.",
+  "environment": "client",
+  "entrypoints": { "client-init": ["dev.kone.voice.ornithe.VoiceMod"] },
+  "mixins": ["pointvoice.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "1.8.9",
+    "osl-entrypoints": "*",
+    "osl-keybinds": "*",
+    "osl-lifecycle-events": "*",
+    "osl-resource-loader": "*"
+  }
+}

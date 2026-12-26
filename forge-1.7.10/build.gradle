@@ -1,0 +1,30 @@
+plugins {
+    id 'java'
+    id 'com.gtnewhorizons.retrofuturagradle' version '2.0.6'
+}
+
+version = '0.2.0'
+base.archivesName = 'pointvoice-forge-1.7.10'
+java.toolchain.languageVersion.set(JavaLanguageVersion.of(8))
+
+minecraft {
+    mcVersion.set('1.7.10')
+}
+
+// The code every mod version shares.
+sourceSets.main.java.srcDir '../core/src'
+
+repositories { mavenCentral() }
+
+dependencies {
+    implementation files('../libs/concentus-1.0.2.jar')
+}
+
+// The Opus library travels inside the mod.
+tasks.named('jar') {
+    from({ configurations.runtimeClasspath.findAll { it.name.startsWith('concentus') }.collect { zipTree(it) } }) {
+        exclude 'META-INF/**'
+    }
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
