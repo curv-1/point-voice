@@ -5,7 +5,7 @@ plugins {
     id 'ploceus' version '1.18.5'
 }
 
-version = '0.2.0'
+version = '0.2.1'
 base.archivesName = 'pointvoice-ornithe-1.8.9'
 
 // The code every mod version shares.

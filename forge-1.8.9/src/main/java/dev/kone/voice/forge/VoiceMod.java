@@ -36,7 +36,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /** Minecraft's side only: the channel, the keys, the menu and what is drawn about voice. */
-@Mod(modid = "pointvoice", name = "Point Voice", version = "0.2.0", clientSideOnly = true,
+@Mod(modid = "pointvoice", name = "Point Voice", version = "0.2.1", clientSideOnly = true,
         acceptedMinecraftVersions = "[1.8.9]", acceptableRemoteVersions = "*")
 public class VoiceMod {
 

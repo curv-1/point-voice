@@ -155,8 +155,12 @@ public final class AudioDevices {
                 }
                 short[] pcm = client.mix();
                 if (pcm == null) {
-                    Thread.sleep(10);
-                    continue;
+                    if (line == null) {
+                        Thread.sleep(10);
+                        continue;
+                    }
+                    // An open line that runs dry replays its last samples, so feed it silence.
+                    pcm = new short[Codec.SAMPLES];
                 }
                 if (line == null) {
                     line = (SourceDataLine) line(false, device);
